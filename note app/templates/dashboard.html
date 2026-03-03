@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Welcome {{ user }}</h1>
+
+<h2>Create New Room</h2>
+<form action="/create-room" method="post">
+<input name="room_name" placeholder="Room name" required>
+<input name="password" type="password" placeholder="Password" required>
+<button>Create</button>
+</form>
+
+<h2>My Rooms</h2>
+
+{% for room in rooms %}
+<div class="card">
+    <span>{{ room[0] }}</span>
+    <a href="/room/{{ room[0] }}">Enter</a>
+</div>
+{% endfor %}
+
+<a href="/logout" class="logout">Logout</a>
+{% endblock %}
